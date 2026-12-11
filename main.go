@@ -66,8 +66,7 @@ func main() {
 
 		utils.ApplyFlags(cliFlags, flagMappings, c, appOptions, backendOptions)
 
-		appOptions.EnableBasicAuth = c.IsSet("credential")
-		appOptions.EnableTLSClientAuth = c.IsSet("tls-ca-crt")
+		applyImplicitAuthFlags(c, appOptions)
 
 		err = appOptions.Validate()
 		if err != nil {
@@ -110,6 +109,15 @@ func main() {
 
 	}
 	app.Run(os.Args)
+}
+
+func applyImplicitAuthFlags(c *cli.Context, appOptions *server.Options) {
+	if c.IsSet("credential") {
+		appOptions.EnableBasicAuth = true
+	}
+	if c.IsSet("tls-ca-crt") {
+		appOptions.EnableTLSClientAuth = true
+	}
 }
 
 func exit(err error, code int) {
