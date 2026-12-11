@@ -203,12 +203,14 @@ func (server *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 func (server *Server) handleAuthToken(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/javascript")
 	// @TODO hashing?
-	w.Write([]byte("var gotty_auth_token = '" + server.options.Credential + "';"))
+	token, _ := json.Marshal(server.options.Credential)
+	w.Write([]byte("var gotty_auth_token = " + string(token) + ";"))
 }
 
 func (server *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/javascript")
-	w.Write([]byte("var gotty_term = '" + server.options.Term + "';"))
+	term, _ := json.Marshal(server.options.Term)
+	w.Write([]byte("var gotty_term = " + string(term) + ";"))
 }
 
 // titleVariables merges maps in a specified order.
